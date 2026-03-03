@@ -68,8 +68,8 @@ class Logger {
 
       const fullMessage = logMessage + argsString + '\n';
 
-      // 输出到控制台
-      console.log(logMessage, ...args);
+      // 输出到控制台stderr，避免干扰MCP协议的JSON响应
+      console.error(logMessage, ...args);
 
       // 写入文件
       if (this.logStream) {
